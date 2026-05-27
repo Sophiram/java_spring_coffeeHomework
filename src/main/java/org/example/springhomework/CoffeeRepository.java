@@ -1,5 +1,6 @@
 package org.example.springhomework;
 
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
@@ -8,14 +9,15 @@ import java.util.Random;
 
 @Repository
 public class CoffeeRepository {
-    private final ArrayList<Coffee> coffees =  new ArrayList<>(){{
-        add( new Coffee(1001, "ESP-01", "Espresso", 3.50, true));
-        add( new Coffee(1002, "LAT-02", "Latte", 4.50, true));
-        add( new Coffee(1003, "CAP-03", "Cappuccino", 4.75, true));
-        add( new Coffee(1004, "AME-04", "Americano", 3.00, true));
-        add( new Coffee(1005, "MOC-05", "Mocha", 5.00, false));
-    }};
+    private final List<Coffee> coffees;
 
+    public CoffeeRepository(
+            @Qualifier("cofffe1") Coffee c1,
+            @Qualifier("coffee2") Coffee c2,
+            @Qualifier("coffee3") Coffee c3
+    ){
+        this.coffees = new ArrayList<>(List.of(c1,c2,c3));
+    }
     public List<Coffee> getAllCoffees() {
         return coffees;
     }
